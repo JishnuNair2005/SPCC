@@ -1,0 +1,30 @@
+run commands:
+
+
+sudo apt update && sudo apt install build-essential flex bison -y(if error comes)
+
+
+
+bison -d calc.y
+flex scan.l
+gcc lex.yy.c calc.tab.c -o calc
+./calc
+
+or
+
+yacc -d calc.y
+flex scan.l
+gcc lex.yy.c y.tab.c -o calc
+./calc
+
+test case 1:
+Enter Expression: 5 + 3 * 2
+Result = 11
+
+test case 2:
+Enter Expression: 10 - 2 * 3
+Result = 4
+
+test case3:
+Enter Expression: (3 + 2
+Invalid Expression

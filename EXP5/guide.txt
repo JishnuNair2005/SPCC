@@ -1,0 +1,11 @@
+Run commands:
+
+flex scan.l
+gcc lex.yy.c
+./a.out
+
+
+Sample Interactive Session
+Once you execute ./a.out, the program will wait for your input. If you paste a snippet of C code and press enter, it outputs the identified tokens line by line:
+int p = 1;
+float m = 0.0;

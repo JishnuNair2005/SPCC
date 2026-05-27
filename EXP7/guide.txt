@@ -1,0 +1,18 @@
+Run commands:
+
+sudo apt update && sudo apt install build-essential flex bison -y(if error comes)
+
+yacc -d parse.y
+lex lexer.l
+gcc y.tab.c lex.yy.c -o tcg_generator
+./tcg_generator
+
+or
+
+bison -d parse.y
+lex lexer.l
+gcc parse.tab.c lex.yy.c -o tcg_generator
+./tcg_generator
+
+input 
+a+b*c-(d/e)

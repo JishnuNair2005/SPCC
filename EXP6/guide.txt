@@ -1,0 +1,21 @@
+Run commands:
+
+sudo apt update && sudo apt install build-essential flex bison -y(if error comes)
+
+yacc -d parse.y
+lex scan.l
+gcc y.tab.c lex.yy.c -o parser
+./parser
+
+or
+
+bison -d parse.y
+lex scan.l
+gcc parse.tab.c lex.yy.c -o parser
+./parser
+
+input 1 (valid):
+a = b + c * 5 
+
+input 2 (invalid):
+b + c * 5
