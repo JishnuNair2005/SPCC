@@ -11,8 +11,9 @@ or
 
 bison -d parse.y
 lex lexer.l
-gcc parse.tab.c lex.yy.c -o tcg_generator
-./tcg_generator
+gcc parse.tab.c lex.yy.c -o parser
+./parser
+
 
 input 
 a+b*c-(d/e)

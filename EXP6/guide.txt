@@ -9,9 +9,9 @@ gcc y.tab.c lex.yy.c -o parser
 
 or
 
-bison -d parse.y
+bison -d -y parse.y
 lex scan.l
-gcc parse.tab.c lex.yy.c -o parser
+gcc y.tab.c lex.yy.c -o parser
 ./parser
 
 input 1 (valid):

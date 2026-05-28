@@ -2,8 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern int yylex();
-extern int yyparse();
+int yylex(void);
 void yyerror(const char *msg);
 %}
 
@@ -12,15 +11,19 @@ void yyerror(const char *msg);
 %left '*' '/' '%'
 
 %%
-S: LHS '=' E {
-    printf("\nEntered arithmetic expression is Valid\n\n");
-    return 0;
-}
 
-LHS: VARIABLE
-   | NUMBER
-   ;
+/* The Start Rule: Accepts Assignments OR Expressions */
+S: VARIABLE '=' E '\n' { 
+       printf("\nAssignment statement is Valid\n\n");
+       exit(0);
+   }
+ | E '\n' { 
+       printf("\nEntered arithmetic expression is Valid\n\n");
+       exit(0);
+   }
+ ;
 
+/* The Grammar Rules for Expressions */
 E: E '+' E
  | E '-' E
  | E '*' E
@@ -30,14 +33,16 @@ E: E '+' E
  | NUMBER
  | VARIABLE
  ;
+
 %%
 
-int main() {
-    printf("\nEnter Any Arithmetic Expression which can have operations Addition, Subtraction, Multiplication, Division, Modulus, and Round brackets:\n");
+int main(void) {
+    printf("Enter an arithmetic expression or assignment (e.g., a = b + c * 5):\n");
     yyparse();
     return 0;
 }
 
 void yyerror(const char *msg) {
-    printf("\nError: Entered arithmetic expression is Invalid\n\n");
+    printf("\nError: Entered expression is Invalid\n\n");
+    exit(1);
 }

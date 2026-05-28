@@ -11,9 +11,9 @@ int yylex();
 char* make_temp();
 %}
 
-%union {
+%union {`
     char val[100];
-}
+`}
 
 %token <val> ID NUM
 %type <val> E
